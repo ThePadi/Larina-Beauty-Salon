@@ -332,6 +332,7 @@ main{overflow-x:clip;display:block}
 .gi{position:relative}
 .gi .play{position:absolute;left:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:rgba(32,25,27,.55);display:grid;place-items:center;pointer-events:none}
 .gi .play svg{width:16px;height:16px;margin-left:3px;fill:#fff}
+.gi .cap{position:absolute;left:10px;top:10px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:#20191b;font-size:13px;font-weight:600;line-height:1.2;pointer-events:none}
 .real .subs{grid-template-columns:repeat(3,1fr)}
 @media (min-width:1000px){
   .gal{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
@@ -688,6 +689,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;text-decorat
       <button class="subtab" role="tab" data-sub="twarz" aria-selected="false">Rzęsy, brwi, makijaż</button>
     </div>
     <div class="gal" id="gal">
+      <button class="gi" data-cat="twarz" data-video="img/v-laminacja-rzes.mp4" data-cap="Laminacja rzęs"><img src="img/v-laminacja-rzes.jpg" width="560" height="996" loading="lazy" alt="Film: laminacja rzęs"><span class="cap">Laminacja rzęs</span><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z"/></svg></span></button>
       <button class="gi" data-cat="paznokcie"><img src="img/p-bordo-lancuszek.jpg" width="1086" height="1448" loading="lazy" alt="Bordowe paznokcie ze srebrnymi zdobieniami"></button>
       <button class="gi" data-cat="paznokcie" data-video="img/v-french-zielony.mp4"><img src="img/v-french-zielony.jpg" width="560" height="996" loading="lazy" alt="Film: french z zielonym zdobieniem"><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z"/></svg></span></button>
       <button class="gi" data-cat="twarz"><img src="img/t-rzesy-objetosciowe.jpg" width="736" height="981" loading="lazy" alt="Przedłużane rzęsy, zbliżenie oka"></button>
@@ -1022,7 +1024,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;text-decorat
 
   /* ---------- lightbox ---------- */
   var lb = $('#lb'), lbImg = $('#lbImg'), lbVid = $('#lbVid'), list = [], li = 0;
-  function lbShow(){ var g = list[li], im = g.querySelector('img'), v = g.dataset.video; if (v) { lbImg.hidden = true; lbImg.removeAttribute('src'); lbVid.hidden = false; lbVid.src = v; lbVid.setAttribute('aria-label', im.alt); var pr = lbVid.play(); if (pr && pr.catch) pr.catch(function(){}); } else { lbVid.pause(); lbVid.removeAttribute('src'); lbVid.hidden = true; lbImg.hidden = false; lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt; } $('#lbC').textContent = (li + 1) + ' / ' + list.length; }
+  function lbShow(){ var g = list[li], im = g.querySelector('img'), v = g.dataset.video; if (v) { lbImg.hidden = true; lbImg.removeAttribute('src'); lbVid.hidden = false; lbVid.src = v; lbVid.setAttribute('aria-label', im.alt); var pr = lbVid.play(); if (pr && pr.catch) pr.catch(function(){}); } else { lbVid.pause(); lbVid.removeAttribute('src'); lbVid.hidden = true; lbImg.hidden = false; lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt; } $('#lbC').textContent = (g.dataset.cap ? g.dataset.cap + ' · ' : '') + (li + 1) + ' / ' + list.length; }
   function lbOpen(btn){ list = $$('#gal .gi').filter(function(g){ return !g.hidden; }); li = list.indexOf(btn); lbShow(); lb.classList.add('on'); document.body.style.overflow = 'hidden'; $('#lbX').focus(); }
   function lbClose(){ lbVid.pause(); lbVid.removeAttribute('src'); lbVid.hidden = true; lb.classList.remove('on'); document.body.style.overflow = ''; }
   function lbStep(d){ li = (li + d + list.length) % list.length; lbShow(); }
